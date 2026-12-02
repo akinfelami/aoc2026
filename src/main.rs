@@ -4,7 +4,10 @@ use std::path::Path;
 
 fn scaffold_day(day: u8) {
     let file_path = format!("src/day{day}.rs");
-    assert!(!Path::new(&file_path).exists(), "{file_path} already exists");
+    assert!(
+        !Path::new(&file_path).exists(),
+        "{file_path} already exists"
+    );
 
     let template = format!(
         "\
@@ -29,7 +32,9 @@ impl Solution for Day{day} {{
     let mut lib = fs::read_to_string(lib_path).expect("failed to read src/lib.rs");
     let entry = format!("    {day} => day{day} => Day{day},");
     if !lib.contains(&entry) {
-        let idx = lib.rfind("\n);").expect("could not find days! macro in src/lib.rs");
+        let idx = lib
+            .rfind("\n);")
+            .expect("could not find days! macro in src/lib.rs");
         lib.insert_str(idx, &format!("\n{entry}"));
         fs::write(lib_path, lib).expect("failed to update src/lib.rs");
     }
@@ -58,4 +63,3 @@ fn main() {
 
     println!("{answer}");
 }
-

@@ -19,5 +19,4 @@ macro_rules! days {
 days!(
     1 => day1 => Day1,
     2 => day2 => Day2,
-    3 => day3 => Day3,
 );
