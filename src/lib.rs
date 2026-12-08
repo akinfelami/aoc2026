@@ -21,4 +21,5 @@ days!(
     2 => day2 => Day2,
     3 => day3 => Day3,
     4 => day4 => Day4,
+    5 => day5 => Day5,
 );
